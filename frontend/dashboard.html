@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .dashboard-main {
+            max-width: 1250px;
+            margin: auto;
+            padding: 45px 25px;
+        }
+
+        .dashboard-heading {
+            margin-bottom: 30px;
+        }
+
+        .dashboard-heading h1 {
+            color: #c6ff00;
+            font-size: 32px;
+        }
+
+        .dashboard-heading p {
+            color: #a2aaa3;
+        }
+
+        .location-panel {
+            background: #151816;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .location-panel h2 {
+            color: #c6ff00;
+            margin-bottom: 15px;
+        }
+
+        .location-panel select {
+            max-width: 450px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #151816;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .stat-card h3 {
+            color: #a2aaa3;
+            font-size: 14px;
+        }
+
+        .stat-card p {
+            color: #c6ff00;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .levels-panel,
+        .slots-panel,
+        .history-panel {
+            background: #151816;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .levels-panel h2,
+        .slots-panel h2,
+        .history-panel h2 {
+            color: #c6ff00;
+            margin-bottom: 20px;
+        }
+
+        .level-btn {
+            padding: 12px 22px;
+            margin: 5px;
+            background: #252d26;
+            color: white;
+            border: 1px solid #394139;
+            border-radius: 8px;
+        }
+
+        .level-btn.active {
+            background: #c6ff00;
+            color: #10130a;
+        }
+
+        #slotContainer {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .slot {
+            background: #17351f;
+            color: #aaffad;
+            padding: 20px;
+            border-radius: 9px;
+            text-align: center;
+            border: 1px solid #285c32;
+        }
+
+        .slot.booked {
+            background: #421b1b;
+            color: #ffaaaa;
+            border-color: #853333;
+        }
+
+        .history-panel {
+            overflow-x: auto;
+        }
+
+        .history-panel table {
+            min-width: 900px;
+        }
+
+        .logout-link {
+            color: #c6ff00;
+            font-weight: bold;
+        }
+
+        @media(max-width:700px) {
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+
+            #slotContainer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartPark.</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="booking.html">Book Parking</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="#" class="logout-link" onclick="logout()">Logout</a>
+    </nav>
+</header>
+
+<main class="dashboard-main">
+
+    <section class="dashboard-heading">
+        <h1>Parking Dashboard</h1>
+        <p>Manage your Coimbatore parking locations and bookings.</p>
+    </section>
+
+    <section class="location-panel">
+        <h2>Select Parking Location</h2>
+
+        <label for="dashboardLocation">Choose your destination</label>
+
+        <select id="dashboardLocation">
+            <option value="">-- Select Location --</option>
+
+            <optgroup label="Shopping Malls">
+                <option value="Brookefields">Brookefields</option>
+                <option value="Prozone Mall">Prozone Mall</option>
+                <option value="Fun Mall">Fun Mall</option>
+            </optgroup>
+
+            <optgroup label="Hospitals">
+                <option value="KMCH">KMCH</option>
+                <option value="GKNM Hospital">GKNM Hospital</option>
+                <option value="PSG Hospitals">PSG Hospitals</option>
+            </optgroup>
+
+            <optgroup label="Colleges">
+                <option value="PSG Tech">PSG Tech</option>
+                <option value="CIT">CIT</option>
+                <option value="Kumaraguru College">Kumaraguru College</option>
+            </optgroup>
+
+            <optgroup label="Theatres">
+                <option value="KG Cinemas">KG Cinemas</option>
+                <option value="Broadway Cinemas">Broadway Cinemas</option>
+                <option value="PVR Brookefields">PVR Brookefields</option>
+            </optgroup>
+        </select>
+
+        <p id="selectedLocationText" style="margin-top:12px;color:#a2aaa3;">
+            Please select a parking location.
+        </p>
+    </section>
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>Total Parking Slots</h3>
+            <p id="totalSlots">30</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Available Slots</h3>
+            <p id="availableSlots">30</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Booked Slots</h3>
+            <p id="bookedSlots">0</p>
+        </div>
+
+    </section>
+
+    <section class="levels-panel">
+        <h2>Choose Parking Level</h2>
+
+        <button class="level-btn" onclick="showLevel(1)">
+            Level 1
+        </button>
+
+        <button class="level-btn" onclick="showLevel(2)">
+            Level 2
+        </button>
+
+        <button class="level-btn" onclick="showLevel(3)">
+            Level 3
+        </button>
+    </section>
+
+    <section class="slots-panel">
+        <h2>Parking Slots</h2>
+        <div id="slotContainer">
+            <p style="color:#a2aaa3;">
+                Select a location and parking level to view slots.
+            </p>
+        </div>
+    </section>
+
+    <section class="history-panel">
+        <h2>My Booking History</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Vehicle</th>
+                        <th>Category</th>
+                        <th>Location</th>
+                        <th>Slot</th>
+                        <th>Date</th>
+                        <th>Entry</th>
+                        <th>Exit</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable">
+                    <tr>
+                        <td colspan="10">Loading bookings...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 SmartPark. All Rights Reserved.
+    <p>Multi-Location Smart Parking Management System</p>
+</footer>
+
+<script src="logout.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

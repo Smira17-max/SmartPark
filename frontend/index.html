@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">SmartPark.</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Smart Parking.<br>Easy Living.</h1>
+        <p>Find and book your parking space across Coimbatore with SmartPark.</p>
+        <a href="register.html" class="btn">Get Started</a>
+        <a href="login.html" class="btn">Login</a>
+    </div>
+</section>
+
+<section class="categories">
+    <h2>Choose Your Parking Location</h2>
+    <p>Select a location to continue.</p>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            <h3>Shopping Malls</h3>
+            <p>Choose your mall</p>
+            <div class="location-list">
+                <a href="#" onclick="selectLocation('mall','Brookefields'); return false;">Brookefields</a>
+                <a href="#" onclick="selectLocation('mall','Prozone Mall'); return false;">Prozone Mall</a>
+                <a href="#" onclick="selectLocation('mall','Fun Mall'); return false;">Fun Mall</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <h3>Hospitals</h3>
+            <p>Choose your hospital</p>
+            <div class="location-list">
+                <a href="#" onclick="selectLocation('hospital','KMCH'); return false;">KMCH</a>
+                <a href="#" onclick="selectLocation('hospital','GKNM Hospital'); return false;">GKNM Hospital</a>
+                <a href="#" onclick="selectLocation('hospital','PSG Hospitals'); return false;">PSG Hospitals</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <h3>Colleges</h3>
+            <p>Choose your college</p>
+            <div class="location-list">
+                <a href="#" onclick="selectLocation('college','PSG Tech'); return false;">PSG Tech</a>
+                <a href="#" onclick="selectLocation('college','CIT'); return false;">CIT</a>
+                <a href="#" onclick="selectLocation('college','Kumaraguru College'); return false;">Kumaraguru College</a>
+            </div>
+        </div>
+
+        <div class="category-card">
+            <h3>Theatres</h3>
+            <p>Choose your theatre</p>
+            <div class="location-list">
+                <a href="#" onclick="selectLocation('theatre','KG Cinemas'); return false;">KG Cinemas</a>
+                <a href="#" onclick="selectLocation('theatre','Broadway Cinemas'); return false;">Broadway Cinemas</a>
+                <a href="#" onclick="selectLocation('theatre','PVR Brookefields'); return false;">PVR Brookefields</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="features">
+    <h2>Why Choose SmartPark?</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Easy Booking</h3>
+            <p>Book your parking slot in a few simple steps.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Multiple Locations</h3>
+            <p>Choose from malls, hospitals, colleges and theatres.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Save Time</h3>
+            <p>Check parking slots before reaching your destination.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 SmartPark. All Rights Reserved.</p>
+</footer>
+
+<script>
+function selectLocation(category, place) {
+    sessionStorage.setItem("smartparkCategory", category);
+    sessionStorage.setItem("smartparkLocation", place);
+
+    const token = sessionStorage.getItem("smartparkToken");
+
+    if (token) {
+        window.location.href =
+            "dashboard.html?category=" + encodeURIComponent(category) +
+            "&location=" + encodeURIComponent(place);
+    } else {
+        window.location.href = "login.html";
+    }
+}
+</script>
+
+</body>
+</html>

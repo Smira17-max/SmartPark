@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Create Account</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .register-wrapper {
+            min-height: calc(100vh - 140px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 480px;
+            padding: 38px;
+            background: #151816;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+        }
+
+        .register-card h1 {
+            color: #c6ff00;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .register-card .subtitle {
+            color: #a2aaa3;
+            margin-bottom: 28px;
+        }
+
+        .register-card form {
+            gap: 10px;
+        }
+
+        .register-card input {
+            margin-bottom: 12px;
+            height: 48px;
+        }
+
+        .register-card button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .register-bottom {
+            text-align: center;
+            margin-top: 22px;
+            color: #a2aaa3;
+            font-size: 14px;
+        }
+
+        .register-bottom a {
+            color: #c6ff00;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">SmartPark.</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+    </nav>
+</header>
+
+<main class="register-wrapper">
+    <section class="register-card">
+
+        <h1>Create Account</h1>
+        <p class="subtitle">Join SmartPark and park smarter.</p>
+
+        <div id="message"></div>
+
+        <form id="registerForm">
+
+            <label for="regName">Full Name</label>
+            <input
+                type="text"
+                id="regName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="regEmail">Email Address</label>
+            <input
+                type="email"
+                id="regEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="regPhone">Phone Number</label>
+            <input
+                type="tel"
+                id="regPhone"
+                placeholder="Enter your phone number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                required
+            >
+
+            <label for="regPassword">Password</label>
+            <input
+                type="password"
+                id="regPassword"
+                placeholder="Create a password"
+                minlength="6"
+                required
+            >
+
+            <button type="submit">Create Account →</button>
+
+        </form>
+
+        <div class="register-bottom">
+            Already have an account?
+            <a href="login.html">Login here</a>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    © 2026 SmartPark. All Rights Reserved.
+    <p>Multi-Location Smart Parking Management System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

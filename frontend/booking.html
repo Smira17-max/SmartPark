@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPark | Book Parking</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .booking-page {
+            min-height: 80vh;
+            padding: 50px 20px;
+        }
+
+        .booking-card {
+            max-width: 680px;
+            margin: auto;
+            padding: 35px;
+            background: #151816;
+            border: 1px solid #303a30;
+            border-radius: 18px;
+            box-shadow: 0 15px 45px rgba(0,0,0,.3);
+        }
+
+        .booking-card h1 {
+            color: #c6ff00;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .booking-description {
+            color: #a2aaa3;
+            margin-bottom: 25px;
+        }
+
+        .booking-card form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .booking-card input,
+        .booking-card select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px;
+            background: #202521;
+            color: #ffffff;
+            border: 1px solid #394339;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .booking-card input:focus,
+        .booking-card select:focus {
+            border-color: #c6ff00;
+        }
+
+        .booking-card button {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 12px;
+            background: #c6ff00;
+            color: #090b0a;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .booking-card button:hover {
+            background: #adE000;
+        }
+
+        #message {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        @media(max-width:600px) {
+            .booking-card {
+                padding: 23px;
+            }
+
+            .booking-card form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SmartPark.</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="#" onclick="logout(); return false;">Logout</a>
+    </nav>
+</header>
+
+<main class="booking-page">
+
+    <section class="booking-card">
+
+        <h1>Book Your Parking</h1>
+
+        <p class="booking-description">
+            Select your destination and reserve your parking slot.
+        </p>
+
+        <div id="message"></div>
+
+        <form id="bookingForm">
+
+            <div class="form-group full">
+                <label for="userName">Full Name</label>
+                <input
+                    type="text"
+                    id="userName"
+                    placeholder="Enter your full name"
+                    required
+                >
+            </div>
+
+            <div class="form-group full">
+                <label for="vehicleNumber">Vehicle Number</label>
+                <input
+                    type="text"
+                    id="vehicleNumber"
+                    placeholder="Example: TN 38 AB 1234"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="parkingCategory">Parking Category</label>
+
+                <select id="parkingCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="mall">Shopping Malls</option>
+                    <option value="hospital">Hospitals</option>
+                    <option value="college">Colleges</option>
+                    <option value="theatre">Theatres</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="parkingLocation">Parking Location</label>
+
+                <select id="parkingLocation" required>
+                    <option value="">Select Location</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="parkingSlot">Parking Slot</label>
+
+                <select id="parkingSlot" required>
+                    <option value="">Select Slot</option>
+
+                    <optgroup label="Level 1">
+                        <option value="P01">🚗 P01</option>
+                        <option value="P02">🚗 P02</option>
+                        <option value="P03">🚗 P03</option>
+                        <option value="P04">🚗 P04</option>
+                        <option value="P05">🚗 P05</option>
+                        <option value="P06">🚗 P06</option>
+                        <option value="P07">🚗 P07</option>
+                        <option value="P08">🚗 P08</option>
+                        <option value="P09">🚗 P09</option>
+                        <option value="P10">🚗 P10</option>
+                    </optgroup>
+
+                    <optgroup label="Level 2">
+                        <option value="P11">🚗 P11</option>
+                        <option value="P12">🚗 P12</option>
+                        <option value="P13">🚗 P13</option>
+                        <option value="P14">🚗 P14</option>
+                        <option value="P15">🚗 P15</option>
+                        <option value="P16">🚗 P16</option>
+                        <option value="P17">🚗 P17</option>
+                        <option value="P18">🚗 P18</option>
+                        <option value="P19">🚗 P19</option>
+                        <option value="P20">🚗 P20</option>
+                    </optgroup>
+
+                    <optgroup label="Level 3">
+                        <option value="P21">🚗 P21</option>
+                        <option value="P22">🚗 P22</option>
+                        <option value="P23">🚗 P23</option>
+                        <option value="P24">🚗 P24</option>
+                        <option value="P25">🚗 P25</option>
+                        <option value="P26">🚗 P26</option>
+                        <option value="P27">🚗 P27</option>
+                        <option value="P28">🚗 P28</option>
+                        <option value="P29">🚗 P29</option>
+                        <option value="P30">🚗 P30</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="bookingDate">Booking Date</label>
+                <input type="date" id="bookingDate" required>
+            </div>
+
+            <div class="form-group">
+                <label for="entryTime">Entry Time</label>
+                <input type="time" id="entryTime" required>
+            </div>
+
+            <div class="form-group">
+                <label for="exitTime">Exit Time</label>
+                <input type="time" id="exitTime" required>
+            </div>
+
+            <div class="form-group full">
+                <button type="submit" id="confirmBooking">
+                    Confirm Booking →
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SmartPark. All Rights Reserved.</p>
+    <p>Multi-Location Smart Parking Management System</p>
+</footer>
+
+<script>
+(function () {
+
+    const locationData = {
+        mall: ["Brookefields", "Prozone Mall", "Fun Mall"],
+        hospital: ["KMCH", "GKNM Hospital", "PSG Hospitals"],
+        college: ["PSG Tech", "CIT", "Kumaraguru College"],
+        theatre: ["KG Cinemas", "Broadway Cinemas", "PVR Brookefields"]
+    };
+
+    const categorySelect =
+        document.getElementById("parkingCategory");
+
+    const locationSelect =
+        document.getElementById("parkingLocation");
+
+    function populateLocations(category, selectedPlace = "") {
+
+        locationSelect.innerHTML =
+            '<option value="">Select Location</option>';
+
+        (locationData[category] || []).forEach(place => {
+
+            const option = document.createElement("option");
+
+            option.value = place;
+            option.textContent = place;
+
+            locationSelect.appendChild(option);
+
+        });
+
+        locationSelect.value = selectedPlace;
+    }
+
+    categorySelect.addEventListener("change", function () {
+
+        populateLocations(this.value);
+
+    });
+
+    const params = new URLSearchParams(window.location.search);
+
+    const savedCategory =
+        params.get("category") ||
+        sessionStorage.getItem("smartparkCategory") || "";
+
+    const savedLocation =
+        params.get("location") ||
+        sessionStorage.getItem("smartparkLocation") || "";
+
+    if (savedCategory && locationData[savedCategory]) {
+
+        categorySelect.value = savedCategory;
+
+        populateLocations(savedCategory, savedLocation);
+
+    }
+
+    const dateInput = document.getElementById("bookingDate");
+
+    dateInput.min = new Date().toLocaleDateString("en-CA");
+
+})();
+</script>
+
+<script src="logout.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
